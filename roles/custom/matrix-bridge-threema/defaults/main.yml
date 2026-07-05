@@ -29,7 +29,7 @@ matrix_threema_bridge_gid: 1000
 # Group that owns registration.yaml. That file holds the AS/HS tokens and is
 # read by the homeserver (Synapse) via a read-only bind mount, so it must be
 # group-readable by a group the Synapse process belongs to (0640, no world-read).
-matrix_threema_bridge_registration_group: "{{ matrix_user_groupname }}"
+matrix_threema_bridge_registration_group: "{{ matrix_group_name }}"
 
 # Networking. The main network is the homeserver's network; the Postgres
 # network is attached additionally via the _auto list (wired in group_vars).
