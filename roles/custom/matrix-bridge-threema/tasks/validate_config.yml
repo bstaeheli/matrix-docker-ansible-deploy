@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Boris Stäheli
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+- name: Fail if required matrix-threema-bridge settings are not defined
+  ansible.builtin.fail:
+    msg: >-
+      You need to define a required configuration setting
+      (`{{ item }}`) to use the matrix-threema-bridge role.
+      The key storage password must be set explicitly
+      (`matrix_threema_bridge_key_storage_password`); the tokens and database
+      password are normally derived automatically from
+      `matrix_homeserver_generic_secret_key` in group_vars.
+  when: "vars[item] | default('') | string | length == 0"
+  with_items:
+    - matrix_threema_bridge_as_token
+    - matrix_threema_bridge_hs_token
+    - matrix_threema_bridge_key_storage_password
+    - matrix_threema_bridge_container_image
+    - matrix_threema_bridge_container_network
+    - matrix_threema_bridge_homeserver_address
+    - matrix_threema_bridge_database_uri
+
+- name: Fail if the database password is empty (managed Postgres)
+  ansible.builtin.fail:
+    msg: >-
+      `matrix_threema_bridge_database_password` is empty. It is normally derived
+      automatically from `matrix_homeserver_generic_secret_key` in group_vars —
+      make sure that key is set, or set the database password explicitly.
+  when:
+    - matrix_threema_bridge_database_type == 'postgres'
+    - (matrix_threema_bridge_database_password | default('') | length) == 0
+
+- name: Fail if double puppeting is enabled without an as_token
+  ansible.builtin.fail:
+    msg: >-
+      `matrix_threema_bridge_double_puppet_enabled` is true, but
+      `matrix_threema_bridge_double_puppet_as_token` is empty. Both are normally
+      auto-wired from the playbook's matrix-appservice-double-puppet service
+      (`matrix_appservice_double_puppet_enabled: true`); only set the token
+      manually when using an external double-puppet appservice.
+  when:
+    - matrix_threema_bridge_double_puppet_enabled | bool
+    - (matrix_threema_bridge_double_puppet_as_token | default('') | length) == 0
