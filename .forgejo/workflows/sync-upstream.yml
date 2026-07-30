@@ -17,13 +17,16 @@ on:
 jobs:
   sync:
     runs-on: node-22
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           ref: master
           fetch-depth: 0
+          # Forgejo ignores `permissions:` — the automatic job token gets write
+          # access via the repo's Authorized Integrations settings. If pushing
+          # is still rejected, set repo secret SYNC_TOKEN (Forgejo access token,
+          # scope write:repository).
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
 
       - name: Merge upstream into master
         run: |
