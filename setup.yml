@@ -56,8 +56,8 @@
     - custom/matrix-alertmanager-receiver
     - custom/matrix-bridge-appservice-discord
     - custom/matrix-bridge-appservice-irc
-    - custom/matrix-bridge-appservice-kakaotalk
     - custom/matrix-bridge-beeper-linkedin
+    - custom/matrix-bridge-beeper-line
     - custom/matrix-bridge-wechat
     - custom/matrix-bridge-mautrix-twitter
     - custom/matrix-bridge-mautrix-googlechat
@@ -66,6 +66,8 @@
     - custom/matrix-bridge-mautrix-telegram
     - custom/matrix-bridge-mautrix-signal
     - custom/matrix-bridge-mautrix-gmessages
+    - custom/matrix-bridge-mautrix-gvoice
+    - custom/matrix-bridge-mautrix-linkedin
     - custom/matrix-bridge-mautrix-whatsapp
     - custom/matrix-bridge-mautrix-wsproxy
     - custom/matrix-bridge-mautrix-discord
@@ -82,7 +84,6 @@
     - custom/matrix-bridge-hookshot
     - custom/matrix-bridge-meshtastic-relay
     - custom/matrix-bot-matrix-reminder-bot
-    - custom/matrix-bot-matrix-registration-bot
     - custom/matrix-bot-maubot
     - custom/matrix-bot-buscarron
     - custom/matrix-bot-baibot
