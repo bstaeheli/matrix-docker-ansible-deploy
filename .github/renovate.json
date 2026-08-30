@@ -85,12 +85,21 @@
       "matchFileNames": [
         "roles/custom/matrix-alertmanager-receiver/defaults/main.yml",
         "roles/custom/matrix-bot-baibot/defaults/main.yml",
+        "roles/custom/matrix-bot-draupnir/defaults/main.yml",
+        "roles/custom/matrix-bot-maubot/defaults/main.yml",
         "roles/custom/matrix-bot-matrix-reminder-bot/defaults/main.yml",
         "roles/custom/matrix-bridge-heisenbridge/defaults/main.yml",
         "roles/custom/matrix-bridge-hookshot/defaults/main.yml",
         "roles/custom/matrix-bridge-mautrix-discord/defaults/main.yml",
+        "roles/custom/matrix-bridge-mautrix-meta-instagram/defaults/main.yml",
         "roles/custom/matrix-bridge-mautrix-meta-messenger/defaults/main.yml",
-        "roles/custom/matrix-bridge-mautrix-whatsapp/defaults/main.yml"
+        "roles/custom/matrix-bridge-mautrix-signal/defaults/main.yml",
+        "roles/custom/matrix-bridge-mautrix-telegram/defaults/main.yml",
+        "roles/custom/matrix-bridge-mautrix-whatsapp/defaults/main.yml",
+        "roles/custom/matrix-bridge-postmoogle/defaults/main.yml",
+        "roles/custom/matrix-client-element/defaults/main.yml",
+        "roles/custom/matrix-ketesa/defaults/main.yml",
+        "roles/custom/matrix-synapse/defaults/main.yml"
       ],
       "matchUpdateTypes": [
         "patch"
