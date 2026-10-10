@@ -4,11 +4,10 @@
 .python-version
 .idea/
 .direnv/
+.envrc.local
 /var/
 
 # ignore roles pulled by ansible-galaxy
 /roles/galaxy/*
 !/roles/galaxy/.gitkeep
 
-# matrix-threema-bridge
-.envrc
