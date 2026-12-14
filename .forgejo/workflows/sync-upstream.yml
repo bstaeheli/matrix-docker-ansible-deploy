@@ -17,6 +17,11 @@ on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
+    inputs:
+      test_failure:
+        description: "Fail on purpose to test the issue report"
+        type: boolean
+        default: false
 
 jobs:
   sync:
@@ -34,6 +39,7 @@ jobs:
 
       - name: Merge upstream into master
         run: |
+          if [ "${{ inputs.test_failure }}" = "true" ]; then echo "forced failure (test_failure input)"; exit 1; fi
           git config user.name "forgejo-actions"
           git config user.email "forgejo-actions@noreply.codeberg.org"
           git remote add upstream https://github.com/spantaleev/matrix-docker-ansible-deploy.git
