@@ -1,3 +1,35 @@
+# 2026-12-10
+
+## Matrix Corporal has been discontinued
+
+[Matrix Corporal](./docs/configuring-playbook-matrix-corporal.md) has been discontinued and will not receive any more updates, not even security fixes.
+
+The playbook can still install it for now, but prints a warning if it's enabled. If you use it, follow [Switching away from Matrix Corporal](./docs/configuring-playbook-matrix-corporal.md#switching-away-from-matrix-corporal) **before** disabling it. Otherwise, users may get locked out and users you've revoked access for may regain it.
+
+# 2026-11-27
+
+## (BC Break) Matrix.to role has been relocated and variable names need adjustments
+
+The role for Matrix.to has been relocated to the [mother-of-all-self-hosting](https://github.com/mother-of-all-self-hosting) organization.
+
+Along with the relocation, the `matrix_matrixto` prefix was dropped from its variable names, so you need to adjust your `vars.yml` configuration.
+
+You need to do the following replacement:
+
+- `matrix_matrixto` -> `matrixto_`
+
+As always, the playbook would let you know about this and point out any variables you may have missed.
+
+# 2026-10-30
+
+## The base directory (`/matrix`) is now owned by root
+
+The playbook now makes the base directory (`matrix_base_data_path`, `/matrix` by default) and its `bin` directory owned by `root`, with the `matrix` group and the same mode (`0750`). Previously they were owned by the `matrix` user.
+
+Whoever owns this directory can rename any service's directory in it, even one owned by root, and put another in its place. A service that runs something as root from its directory relies on this not being possible.
+
+Nothing changes for you: the services' own directories keep their owners, and the `matrix` user can still reach them through the group. Re-running the playbook (`just install-all`) changes the owner. To keep the old owner, set `matrix_base_data_path_owner: "{{ matrix_user_name }}"` in your `vars.yml` file (not recommended).
+
 # 2026-10-19
 
 ## `just start-all` and `just start-group` restart all targeted services again
@@ -2082,7 +2114,7 @@ The `matrix-jitsi` role has been relocated in its own repository, part of the [M
 As part of the extraction process of this role out of the Matrix playbook, a few other things improved:
 
 - **native Traefik support** has been added
-- **support for hosting under a subpath** has been added, although it suffers from a few minor issues listed [here](https://github.com/mother-of-all-self-hosting/mash-playbook/blob/main/docs/services/jitsi.md#url)
+- **support for hosting under a subpath** has been added, although it suffers from a few minor issues listed [here](https://github.com/mother-of-all-self-hosting/mash-playbook/blob/main/components/jitsi/README.md#usage)
 
 You need to **update your roles** (`just roles` or `make roles`) regardless of whether you're using Jitsi or not.
 

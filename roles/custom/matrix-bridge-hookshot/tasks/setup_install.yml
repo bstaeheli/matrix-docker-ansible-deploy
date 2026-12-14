@@ -118,8 +118,9 @@
       --name={{ matrix_bridge_hookshot_container_url }}-validate
       --user={{ matrix_user_uid }}:{{ matrix_user_gid }}
       --cap-drop=ALL
+      --entrypoint=node
       --mount type=bind,src={{ matrix_bridge_hookshot_base_path }}/config.yml,dst=/config.yml,ro
-      {{ matrix_bridge_hookshot_container_image }} node config/Config.js /config.yml
+      {{ matrix_bridge_hookshot_container_image }} config/Config.js /config.yml
   register: hookshot_config_validation_result
   changed_when: false
 
@@ -149,7 +150,7 @@
 
 - name: Ensure matrix-hookshot container network is created
   when: matrix_bridge_hookshot_container_network != 'host'
-  community.general.docker_network:
+  community.docker.docker_network:
     enable_ipv6: "{{ devture_systemd_docker_base_ipv6_enabled }}"
     name: "{{ matrix_bridge_hookshot_container_network }}"
     driver: bridge

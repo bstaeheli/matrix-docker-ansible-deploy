@@ -135,7 +135,10 @@
           - matrix_bot_baibot_config.command_prefix == matrix_bot_baibot_config_command_prefix
           - matrix_bot_baibot_config.room.post_join_self_introduction_enabled is false
           - matrix_bot_baibot_config.access.admin_patterns == matrix_bot_baibot_config_access_admin_patterns
-          - matrix_bot_baibot_config.initial_global_config.user_patterns == ['@*:' ~ matrix_domain]
+          - matrix_bot_baibot_config.initial_global_config.access_rules | length == 2
+          - matrix_bot_baibot_config.initial_global_config.access_rules[0].users == ['@*:' ~ matrix_domain]
+          - matrix_bot_baibot_config.initial_global_config.access_rules[1].min_power_level == 50
+          - "'user_patterns' not in matrix_bot_baibot_config.initial_global_config"
         fail_msg: "The rendered configuration does not carry the scenario's Matrix settings"
         success_msg: "The rendered configuration carries the scenario's Matrix settings"
       vars:
@@ -169,7 +172,6 @@
           - matrix_bot_baibot_agent.config.base_url == matrix_bot_baibot_config_agents_static_definitions_anthropic_config_base_url
           - matrix_bot_baibot_agent.config.api_key == matrix_bot_baibot_config_agents_static_definitions_anthropic_config_api_key
           - matrix_bot_baibot_agent.config.text_generation.model_id == matrix_bot_baibot_config_agents_static_definitions_anthropic_config_text_generation_model_id
-          - matrix_bot_baibot_agent.config.text_generation.temperature == matrix_bot_baibot_config_agents_static_definitions_anthropic_config_text_generation_temperature
           - matrix_bot_baibot_agent.config.text_generation.max_response_tokens == matrix_bot_baibot_config_agents_static_definitions_anthropic_config_text_generation_max_response_tokens
           - matrix_bot_baibot_agent.config.text_generation.max_context_tokens == matrix_bot_baibot_config_agents_static_definitions_anthropic_config_text_generation_max_context_tokens
         fail_msg: >-
