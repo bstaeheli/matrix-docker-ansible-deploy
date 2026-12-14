@@ -4,8 +4,12 @@
 # our commits keep their hashes, so the deploy checkout on the server can always
 # fast-forward with a plain `git pull` and never needs a `reset --hard`.
 #
-# On conflict the job fails and Forgejo notifies — resolve it locally, push, done.
-# The recurring conflict is our threema-bridge line in group_vars/matrix_servers.
+# On failure (typically a merge conflict) the last step opens an issue mentioning
+# the owner, or comments on the already open one. Scheduled runs are triggered by a
+# system user, so Forgejo sends no failure mail; the issue is the notification.
+# Resolve locally: `git merge upstream/master`, take upstream's version of a
+# conflicted file unless there is a fork-specific reason, then check that
+# `git diff upstream/master --stat` shows only the fork delta, and push.
 
 name: sync-upstream
 
@@ -36,3 +40,21 @@ jobs:
           git fetch --no-tags upstream master
           git merge --no-edit upstream/master
           git push origin HEAD:master
+
+      - name: Report failure as issue
+        if: failure()
+        env:
+          TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+          API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_number }}
+        run: |
+          node -e '
+          const T = "Upstream sync failed", h = {Authorization: "token " + process.env.TOKEN, "Content-Type": "application/json"};
+          const call = async (m, u, b) => { const r = await fetch(process.env.API + u, {method: m, headers: h, body: b && JSON.stringify(b)}); if (!r.ok) throw new Error(m + " " + u + " " + r.status); return r.json(); };
+          (async () => {
+            const open = (await call("GET", "/issues?state=open&type=issues&q=" + encodeURIComponent(T))).find(i => i.title === T);
+            const url = process.env.RUN_URL;
+            if (open) await call("POST", "/issues/" + open.number + "/comments", {body: "Failed again: " + url});
+            else await call("POST", "/issues", {title: T, body: "@bstaeheli the daily upstream sync failed: " + url + "\n\nResolve locally: git merge upstream/master, fix conflicts, push."});
+          })().catch(e => { console.error(e.message); process.exit(1); });
+          '
