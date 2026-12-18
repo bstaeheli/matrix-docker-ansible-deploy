@@ -45,10 +45,10 @@
   version: v11509-2-1
   name: jitsi
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-livekit-server.git
-  version: v1.13.11-5
+  version: v1.14.1-0
   name: livekit_server
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-matrixto.git
-  version: v0.0.0-0
+  version: v1.2.18-0
   name: matrixto
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-ntfy.git
   version: v2.38.4-1
@@ -69,7 +69,7 @@
   version: v19-0
   name: postgres_backup
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-prometheus.git
-  version: v3.16.0-5
+  version: v3.17.0-0
   name: prometheus
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-prometheus-nginxlog-exporter.git
   version: v1.11.0-8
@@ -99,5 +99,5 @@
   version: v2.11.4-6
   name: traefik_certs_dumper
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-valkey.git
-  version: v9.2.2-2
+  version: v9.2.2-3
   name: valkey
