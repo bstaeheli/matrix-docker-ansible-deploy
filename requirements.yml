@@ -7,7 +7,7 @@
   version: v1.4.5-2.2.2-0
   name: backup_borg
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cinny.git
-  version: v5.0.2-1
+  version: v5.0.3-0
   name: cinny
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cleanup.git
   version: v2.0.0-2
@@ -45,10 +45,10 @@
   version: v11509-2-1
   name: jitsi
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-livekit-server.git
-  version: v1.14.1-0
+  version: v1.14.1-1
   name: livekit_server
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-matrixto.git
-  version: v1.2.18-0
+  version: v1.2.18-2
   name: matrixto
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-ntfy.git
   version: v2.38.4-1
@@ -93,7 +93,7 @@
   version: v1.1.0-1
   name: timesync
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-traefik.git
-  version: v3.8.2-2
+  version: v3.8.3-0
   name: traefik
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-traefik-certs-dumper.git
   version: v2.11.4-6
