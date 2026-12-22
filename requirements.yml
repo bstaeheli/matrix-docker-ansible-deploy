@@ -4,10 +4,10 @@
   version: v2.0.0-1
   name: auxiliary
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-backup_borg.git
-  version: v1.4.5-2.2.2-0
+  version: v1.4.5-2.2.3-0
   name: backup_borg
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cinny.git
-  version: v5.0.3-0
+  version: v5.0.3-1
   name: cinny
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cleanup.git
   version: v2.0.0-2
@@ -30,16 +30,16 @@
   version: 542a2d68db4e9a8e9bb4b508052760b900c7dce6
   name: docker_sdk_for_python
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-etherpad.git
-  version: v3.3.30-0
+  version: v3.3.30-1
   name: etherpad
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay.git
   version: v4.100.3-r0-2-1
   name: exim_relay
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-grafana.git
-  version: v13.4.0-1
+  version: v13.4.0-2
   name: grafana
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-hydrogen.git
-  version: v0.5.1-16
+  version: v0.5.1-17
   name: hydrogen
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-jitsi.git
   version: v11509-2-1
@@ -48,10 +48,10 @@
   version: v1.14.1-1
   name: livekit_server
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-matrixto.git
-  version: v1.2.18-2
+  version: v1.2.18-3
   name: matrixto
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-ntfy.git
-  version: v2.38.4-1
+  version: v2.38.4-2
   name: ntfy
 - src: git+https://github.com/devture/com.devture.ansible.role.playbook_help.git
   version: 717de2c7fb03f8124abc2beeb34980305f723f33
@@ -93,7 +93,7 @@
   version: v1.1.0-1
   name: timesync
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-traefik.git
-  version: v3.8.3-0
+  version: v3.8.3-1
   name: traefik
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-traefik-certs-dumper.git
   version: v2.11.4-6
