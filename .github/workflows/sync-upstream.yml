@@ -1,0 +1,77 @@
+# SPDX-FileCopyrightText: 2026 Boris Stäheli
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+name: Sync upstream
+
+# Keeps this fork's master in sync with upstream (spantaleev/matrix-docker-ansible-deploy).
+#
+# Merges upstream/master into master and pushes. Merge (not rebase) on purpose:
+# our commits keep their hashes, so the deploy checkout on the server can always
+# fast-forward with a plain `git pull` and never needs a `reset --hard`.
+#
+# Pushes with a write-enabled deploy key (secret SYNC_DEPLOY_KEY), because the
+# automatic GITHUB_TOKEN may not push changes to .github/workflows/, which upstream
+# merges regularly contain. Unlike GITHUB_TOKEN pushes, these pushes trigger
+# `on: push` workflows, so upstream's workflows must stay disabled in this fork's
+# Actions settings.
+#
+# On failure (typically a merge conflict) the last step opens an issue mentioning
+# the owner, or comments on the already open one.
+# Resolve locally: `git merge upstream/master`, take upstream's version of a
+# conflicted file unless there is a fork-specific reason, then check that
+# `git diff upstream/master --stat` shows only the fork delta, and push.
+on:  # yamllint disable-line rule:truthy
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      test_failure:
+        description: "Fail on purpose to test the issue report"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    if: github.repository == 'bstaeheli/matrix-docker-ansible-deploy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: master
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+
+      - name: Merge upstream into master
+        env:
+          TEST_FAILURE: ${{ inputs.test_failure }}
+        run: |
+          if [ "$TEST_FAILURE" = "true" ]; then echo "forced failure (test_failure input)"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/spantaleev/matrix-docker-ansible-deploy.git
+          git fetch --no-tags upstream master
+          git merge --no-edit upstream/master
+          git push origin HEAD:master
+
+      - name: Report failure as issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Upstream sync failed
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open="$(gh issue list --state open --limit 1000 --json number,title --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --title "$TITLE" --body "@bstaeheli the daily upstream sync failed: $RUN_URL
+
+          Resolve locally: git merge upstream/master, fix conflicts, push."
+          fi
