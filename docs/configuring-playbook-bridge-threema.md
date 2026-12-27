@@ -6,9 +6,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Setting up Threema bridging (optional)
 
-The playbook can install and configure [matrix-threema-bridge](https://codeberg.org/bstaeheli/matrix-threema-bridge) for you.
+The playbook can install and configure [matrix-threema-bridge](https://github.com/bstaeheli/matrix-threema-bridge) for you.
 
-The bridge links your existing Threema account to Matrix by pairing as an additional Threema device (multi-device), so your phone keeps working as usual. See the project's [documentation](https://codeberg.org/bstaeheli/matrix-threema-bridge#readme) to learn what it does and why it might be useful to you.
+The bridge links your existing Threema account to Matrix by pairing as an additional Threema device (multi-device), so your phone keeps working as usual. See the project's [documentation](https://github.com/bstaeheli/matrix-threema-bridge#readme) to learn what it does and why it might be useful to you.
 
 ## Adjusting the playbook configuration
 

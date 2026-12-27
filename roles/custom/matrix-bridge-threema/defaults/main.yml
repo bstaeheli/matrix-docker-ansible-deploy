@@ -4,7 +4,7 @@
 
 ---
 # matrix-threema-bridge is a Matrix <-> Threema bridge.
-# Project source code URL: https://codeberg.org/bstaeheli/matrix-threema-bridge
+# Project source code URL: https://github.com/bstaeheli/matrix-threema-bridge
 
 matrix_threema_bridge_enabled: true
 
@@ -15,7 +15,7 @@ matrix_threema_bridge_config_path: "{{ matrix_threema_bridge_base_path }}/config
 matrix_threema_bridge_profiles_path: "{{ matrix_threema_bridge_base_path }}/profiles"
 
 matrix_threema_bridge_container_image: "{{ matrix_threema_bridge_container_image_registry_prefix }}bstaeheli/matrix-threema-bridge:{{ matrix_threema_bridge_container_image_tag }}"
-matrix_threema_bridge_container_image_registry_prefix: "codeberg.org/"
+matrix_threema_bridge_container_image_registry_prefix: "ghcr.io/"
 matrix_threema_bridge_container_image_tag: "latest"
 matrix_threema_bridge_container_name: "{{ matrix_threema_bridge_identifier }}"
 matrix_threema_bridge_port: 9000
