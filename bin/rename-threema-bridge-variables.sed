@@ -8,11 +8,11 @@
 # Usage: sed -i.bak -E -f bin/rename-threema-bridge-variables.sed inventory/host_vars/matrix.example.com/vars.yml
 #
 # This only renames variables (at the start of a line, or used in a Jinja expression on one line).
-# Values stay as they are, because a database may be called e.g. `matrix_threema_bridge_test`.
+# Values stay as they are, also quoted ones in a Jinja expression, because a database may be called e.g. `matrix_threema_bridge_test`.
 
 s/^([[:space:]#"']*)matrix_threema_bridge_/\1matrix_bridge_threema_/
 :expression
-s/([{][{%][^}]*)matrix_threema_bridge_/\1matrix_bridge_threema_/
+s/([{][{%]([^}]*[^}"'])?)matrix_threema_bridge_/\1matrix_bridge_threema_/
 t expression
 
 # Variables with a new name beyond the prefix
