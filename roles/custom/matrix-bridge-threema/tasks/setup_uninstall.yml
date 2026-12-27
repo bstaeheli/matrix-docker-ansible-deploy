@@ -3,29 +3,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Check whether the matrix-threema-bridge.service exists
+
+- name: Check existence of matrix-threema-bridge service
   ansible.builtin.stat:
-    path: "{{ matrix_threema_bridge_systemd_path }}/matrix-threema-bridge.service"
-  register: matrix_threema_bridge_service_stat
+    path: "{{ devture_systemd_docker_base_systemd_path }}/matrix-threema-bridge.service"
+  register: matrix_bridge_threema_service_stat
 
-- name: Ensure matrix-threema-bridge is stopped and disabled
-  ansible.builtin.systemd:
-    name: matrix-threema-bridge.service
-    state: stopped
-    enabled: false
-  when: matrix_threema_bridge_service_stat.stat.exists | bool
+- when: matrix_bridge_threema_service_stat.stat.exists | bool
+  block:
+    - name: Ensure matrix-threema-bridge is stopped
+      ansible.builtin.service:
+        name: matrix-threema-bridge
+        state: stopped
+        enabled: false
+        daemon_reload: true
 
-- name: Ensure matrix-threema-bridge.service is removed
-  ansible.builtin.file:
-    path: "{{ matrix_threema_bridge_systemd_path }}/matrix-threema-bridge.service"
-    state: absent
-  register: matrix_threema_bridge_service_removal
-  when: matrix_threema_bridge_service_stat.stat.exists | bool
-
-- name: Ensure systemd is reloaded after matrix-threema-bridge.service removal
-  ansible.builtin.systemd:
-    daemon_reload: true
-  when: matrix_threema_bridge_service_removal.changed | default(false) | bool
-# Note: config and profile data under matrix_threema_bridge_base_path are kept
-# on purpose (Threema key storage). Remove that directory manually if you also
-# want to discard the linked sessions.
+    - name: Ensure matrix-threema-bridge.service doesn't exist
+      ansible.builtin.file:
+        path: "{{ devture_systemd_docker_base_systemd_path }}/matrix-threema-bridge.service"
+        state: absent

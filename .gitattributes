@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# This fork has changelog entries of its own at the top of the file, where upstream adds its entries too.
+# Keep both sides, so that the daily upstream sync does not stop with a conflict.
+CHANGELOG.md merge=union

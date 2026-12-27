@@ -1,3 +1,25 @@
+# 2026-12-27
+
+## (BC Break) Threema bridge variables have been renamed
+
+This concerns you only if you already use the Threema bridge from this fork of the playbook. Its variables now start with `matrix_bridge_threema_` instead of `matrix_threema_bridge_`, like those of all other bridges, and a few have a new name or are gone.
+
+After updating, rename them in your `vars.yml` file. Run this in the playbook's directory, with the path to your own file:
+
+```sh
+sed -i.bak -E -f bin/rename-threema-bridge-variables.sed inventory/host_vars/matrix.example.com/vars.yml
+```
+
+Then re-run the playbook (`just setup-all` or `just install-all`) and delete `vars.yml.bak`, because it contains your secrets. The first run restarts the bridge and your homeserver. No data and no logins are lost: the values, the database, the directories and the paired Threema accounts stay the same.
+
+If you miss something, the playbook stops before changing anything and lists the variables. See [Renaming the variables of an existing installation](docs/configuring-playbook-bridge-threema.md#renaming-the-variables-of-an-existing-installation) for details.
+
+## Support for bridging to Threema
+
+The playbook can now bridge [Threema](https://threema.com/) via [matrix-threema-bridge](https://github.com/bstaeheli/matrix-threema-bridge), an unofficial bridge built on the code of Threema Desktop. It connects to your existing Threema account as an additional device and bridges text messages, media, reactions and read receipts, in direct chats and groups.
+
+The bridge is only available for the `amd64` architecture and does not support encrypted Matrix rooms. See [Setting up Threema bridging](docs/configuring-playbook-bridge-threema.md) to get started.
+
 # 2026-12-17
 
 ## Hookshot webhook and GitHub OAuth URLs need updating
