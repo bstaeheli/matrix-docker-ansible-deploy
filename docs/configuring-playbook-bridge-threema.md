@@ -45,8 +45,19 @@ The shortcut commands with the [`just` program](just.md) are also available: `ju
 
 The tag for `just` commands for this bridge is `threema-bridge` - for example: `just install-service threema-bridge`
 
+## Moving an existing checkout from Codeberg
+
+This fork of the playbook moved from Codeberg to GitHub, and the bridge's container image is now published at `ghcr.io/bstaeheli/matrix-threema-bridge`. If your checkout still points at Codeberg, switch it and update:
+
+```sh
+git remote set-url origin https://github.com/bstaeheli/matrix-docker-ansible-deploy.git
+just update
+```
+
+Then run the playbook as described in [Installing](#installing). If you set `matrix_threema_bridge_container_image_registry_prefix` to `ghcr.io/` in your `vars.yml` file, you can remove that line, because it is the default now.
+
 ## Usage
 
-Start a chat with `@threemabot:example.com` (where `example.com` is your base domain, not the `matrix.` domain), then send `!threema pair` and scan the QR code from the Threema app on your phone (⋮ → Threema 2.0 für Desktop (Beta) → Gerät hinzufügen). Send `!threema help` for the full command reference.
+Start a chat with `@threemabot:example.com` (where `example.com` is your base domain, not the `matrix.` domain), then send `!threema pair` and scan the QR code from the Threema app on your phone (Settings → Threema 2.0 for Desktop (Beta) → Add device). Send `!threema help` for the available commands, or see the bridge's [user guide](https://github.com/bstaeheli/matrix-threema-bridge/blob/main/docs/USER_GUIDE.md).
 
 Once paired, incoming Threema messages create portal rooms in Matrix, and you can reply from Matrix as if using Threema itself.
