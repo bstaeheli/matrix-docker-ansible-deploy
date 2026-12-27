@@ -26,7 +26,7 @@ database:
 
 bridge:
   # NOTE: the {{ '{{' }}...{{ '}}' }} below is Go-template syntax for the bridge,
-  # NOT Jinja. It is wrapped in {% raw %} so Ansible emits it literally.
+  # NOT Jinja. It is wrapped in a raw block so Ansible emits it literally.
   username_template: "{{ matrix_threema_bridge_username_prefix }}{% raw %}{{.Identity}}{% endraw %}"
   displayname_template: "{% raw %}{{.Name}}{% endraw %}{{ matrix_threema_bridge_displayname_suffix }}"
   command_prefix: "{{ matrix_threema_bridge_command_prefix }}"
