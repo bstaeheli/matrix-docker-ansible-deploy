@@ -90,7 +90,29 @@ The shortcut commands with the [`just` program](just.md) are also available: `ju
 
 To install only this bridge, run `just install-service threema-bridge`.
 
-The playbook uses the bridge's latest release and updates it whenever you run these commands. To stay on a certain release, set `matrix_bridge_threema_version` (e.g. to `0.7.0`) in your `vars.yml` file.
+The playbook uses the bridge's latest release and updates it whenever you run these commands. To stay on a certain release, set `matrix_bridge_threema_version` (e.g. to `0.7.1`) in your `vars.yml` file. Releases older than 0.7.1 do not work with this version of the playbook.
+
+## Running as the matrix user
+
+Until December 2026, the playbook ran the bridge as uid and gid 1000. On many servers that is also the first login user, who could read the bridge's secrets. The bridge now runs as the `matrix` user and group, like the other bridges.
+
+You do not need to do anything. On the first run after the update, the playbook:
+
+1. pulls the bridge's image and checks that it is version 0.7.1 or newer. If it is not, the playbook stops, and the bridge keeps running as before.
+2. stops the bridge, if its profiles do not belong to the `matrix` user yet.
+3. changes the owner and group of the files in `/matrix/threema-bridge/profiles`. File contents and permissions stay the same, and nobody needs to pair again.
+4. starts the bridge again at the end of the run. The homeserver restarts once too, because the owner of the bridge's registration file changes.
+
+If the run fails after the bridge was stopped, run the playbook again. It continues where it stopped.
+
+To go back to an older version of this playbook, change the owner back first:
+
+```sh
+systemctl stop matrix-threema-bridge
+chown -R -h 1000:1000 /matrix/threema-bridge/profiles
+```
+
+Then check out the older version of the playbook and run it. Do not pair an account before the owner is changed back.
 
 ## Renaming the variables of an existing installation
 

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Boris Stäheli
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+# This stops at the start of the run if a release older than 0.7.1 is pinned, before the playbook changes anything on the server.
+# For all other tags (e.g. `latest`), the bridge's role checks the image itself after pulling it.
+- name: Fail if a Threema bridge release is pinned that cannot run as the matrix user
+  ansible.builtin.fail:
+    msg: |-
+      The playbook now runs the Threema bridge as the matrix user. This needs version 0.7.1 or newer of the bridge, but your configuration pins {{ matrix_bridge_threema_container_image_tag }}.
+      The playbook stopped before changing anything.
+
+      Remove `matrix_bridge_threema_version` or `matrix_bridge_threema_container_image_tag` from your configuration, or set it to 0.7.1 or newer. Then run the playbook again.
+      Details: https://github.com/bstaeheli/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-threema.md#running-as-the-matrix-user
+  when:
+    - matrix_bridge_threema_enabled | bool
+    - matrix_bridge_threema_container_image_tag | string is match('^v?\d+\.\d+\.\d+')
+    - matrix_bridge_threema_container_image_tag | string | regex_search('\d+\.\d+\.\d+') is version('0.7.1', '<')

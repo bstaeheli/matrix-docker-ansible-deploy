@@ -13,6 +13,9 @@
   delay: "{{ devture_playbook_help_container_retries_delay }}"
   until: matrix_bridge_threema_container_image_pull_result is not failed
 
+- name: Ensure existing matrix-threema-bridge data belongs to the matrix user
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/migrate_ownership.yml"
+
 - name: Ensure matrix-threema-bridge paths exist
   ansible.builtin.file:
     path: "{{ item }}"
