@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Boris Stäheli
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+# The Threema bridge's variables were renamed in December 2026 (`matrix_threema_bridge_` -> `matrix_bridge_threema_`).
+# If the old names were ignored, the bridge would count as disabled and get uninstalled.
+#
+# This also catches variables that carry the new prefix, but were removed or have a different new name.
+#
+# The message only lists the names of variables, never their values, because some of them are secrets.
+- name: (Deprecation) Catch and report renamed Threema bridge variables
+  ansible.builtin.fail:
+    msg: |-
+      The variables of the Threema bridge have been renamed. Your configuration still uses old names, so the playbook stopped before changing anything.
+
+      Variables to change:
+      {% for name in matrix_playbook_migration_threema_bridge_variables_found | sort %}
+      {% set suffix = name | regex_replace('^matrix_(threema_bridge|bridge_threema)_', '') %}
+      {% if suffix in matrix_playbook_migration_threema_bridge_variables_removed %}
+      - {{ name }}: remove it ({{ matrix_playbook_migration_threema_bridge_variables_removed[suffix] }})
+      {% else %}
+      - {{ name }} -> matrix_bridge_threema_{{ matrix_playbook_migration_threema_bridge_variables_renamed[suffix] | default(suffix) }}
+      {% endif %}
+      {% endfor %}
+
+      To rename them all, run this in the playbook's directory (adjust the path if your variables are in another file):
+
+      sed -i.bak -E -f bin/rename-threema-bridge-variables.sed inventory/host_vars/{{ inventory_hostname }}/vars.yml
+
+      Remove the variables marked "remove it" by hand. Then run the playbook again.
+      Delete the backup file (vars.yml.bak) afterwards, because it contains your secrets.
+
+      Your data and the paired Threema accounts are not affected. Keep all values as they are, especially the key storage password.
+      Details: https://github.com/bstaeheli/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-threema.md#renaming-the-variables-of-an-existing-installation
+  when: matrix_playbook_migration_threema_bridge_variables_found | length > 0
+  vars:
+    matrix_playbook_migration_threema_bridge_variables_found: "{{ lookup('ansible.builtin.varnames', '^matrix_threema_bridge_.+', '^matrix_bridge_threema_(' + ((matrix_playbook_migration_threema_bridge_variables_renamed.keys() | list + matrix_playbook_migration_threema_bridge_variables_removed.keys() | list) | join('|')) + ')$', wantlist=True) }}"
+    # Keep this in sync with `bin/rename-threema-bridge-variables.sed`.
+    matrix_playbook_migration_threema_bridge_variables_renamed:
+      as_token: appservice_token
+      hs_token: homeserver_token
+      sender_localpart: appservice_bot_username
+      bot_displayname: appservice_bot_displayname
+      bot_avatar: appservice_bot_avatar
+      database_type: database_engine
+      database_uri: database_connection_string
+    matrix_playbook_migration_threema_bridge_variables_removed:
+      username_prefix: the bridge always uses `threema_`
+      container_name: the container is named after `matrix_bridge_threema_identifier`
+      registration_group: the file always belongs to the group in `matrix_group_name`
+      systemd_path: the playbook-wide `devture_systemd_docker_base_systemd_path` is used
+      host_command_docker: the playbook-wide `devture_systemd_docker_base_host_command_docker` is used
+      host_command_sh: the playbook-wide `devture_systemd_docker_base_host_command_sh` is used

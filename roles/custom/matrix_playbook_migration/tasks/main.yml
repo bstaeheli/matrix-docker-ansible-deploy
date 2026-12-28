@@ -9,6 +9,13 @@
   block:
     - ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_migration_version.yml"
 
+# This runs always (like the version check above), because every command that reinstalls the homeserver, not just those for the bridge,
+# would drop the bridge's registration if the bridge's old variables were ignored.
+- tags:
+    - always
+  block:
+    - ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_threema_bridge_variables.yml"
+
 - tags:
     - setup-all
     - install-all
