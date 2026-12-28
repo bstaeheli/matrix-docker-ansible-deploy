@@ -25,8 +25,8 @@
         file: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}/defaults/main.yml"
         name: threema_role_defaults
 
-    # The bridge bundles the Threema Desktop backend last, in a directory of the image that only
-    # the image's own user can write to. A failure there is only logged and would break pairing.
+    # The bridge looks up its bundled Threema Desktop backend last. A failure there would break
+    # pairing.
     - name: Wait for the bridge to have prepared the Threema backend
       ansible.builtin.command:
         argv:
@@ -251,10 +251,12 @@
     - name: Assert the running container uses the runtime set by the role
       ansible.builtin.assert:
         that:
-          - threema_container.Config.User == '1000:1000'
+          - threema_container.Config.User == (matrix_user_uid | string) + ':' + (matrix_user_gid | string)
           - threema_container.Config.Env is contains('THREEMA_KEY_STORAGE_PASSWORD=' + matrix_bridge_threema_key_storage_password)
           - threema_container.Config.Env is contains('MOLECULE_THREEMA_COVERAGE=enabled')
           - threema_container.HostConfig.CapDrop == ['ALL']
+          - threema_container.HostConfig.ReadonlyRootfs is sameas true
+          - threema_container.HostConfig.Tmpfs.keys() | list == ['/tmp']
           - not threema_container.HostConfig.Privileged
         fail_msg: "The running container does not use the role's identity, environment and privileges"
         success_msg: "The running container uses the role's identity, environment and privileges"
@@ -294,11 +296,11 @@
         - registration.yaml
       register: threema_secret_files
 
-    - name: Assert only the bridge and the homeserver can read the files holding secrets
+    - name: Assert only the matrix user and group can read the files holding secrets
       ansible.builtin.assert:
         that:
           - threema_secret_files.results | map(attribute='stat.mode') | list == ['0640', '0640', '0640']
-          - threema_secret_files.results | map(attribute='stat.uid') | list == [1000, 1000, 1000]
-          - threema_secret_files.results | map(attribute='stat.gid') | list == [1000, 1000, matrix_user_gid]
+          - threema_secret_files.results | map(attribute='stat.uid') | unique == [matrix_user_uid]
+          - threema_secret_files.results | map(attribute='stat.gid') | unique == [matrix_user_gid]
         fail_msg: "Unexpected permissions on the files holding secrets"
-        success_msg: "Only the bridge and the homeserver can read the files holding secrets"
+        success_msg: "Only the matrix user and group can read the files holding secrets"

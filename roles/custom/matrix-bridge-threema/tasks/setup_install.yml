@@ -4,18 +4,6 @@
 
 ---
 
-- name: Ensure matrix-threema-bridge paths exist
-  ansible.builtin.file:
-    path: "{{ item }}"
-    state: directory
-    mode: '0750'
-    owner: "{{ matrix_bridge_threema_uid }}"
-    group: "{{ matrix_bridge_threema_gid }}"
-  with_items:
-    - "{{ matrix_bridge_threema_base_path }}"
-    - "{{ matrix_bridge_threema_config_path }}"
-    - "{{ matrix_bridge_threema_profiles_path }}"
-
 - name: Ensure matrix-threema-bridge image is pulled
   community.docker.docker_image_pull:
     name: "{{ matrix_bridge_threema_container_image }}"
@@ -25,13 +13,25 @@
   delay: "{{ devture_playbook_help_container_retries_delay }}"
   until: matrix_bridge_threema_container_image_pull_result is not failed
 
+- name: Ensure matrix-threema-bridge paths exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0750'
+    owner: "{{ matrix_user_name }}"
+    group: "{{ matrix_group_name }}"
+  with_items:
+    - "{{ matrix_bridge_threema_base_path }}"
+    - "{{ matrix_bridge_threema_config_path }}"
+    - "{{ matrix_bridge_threema_profiles_path }}"
+
 - name: Ensure matrix-threema-bridge config.yaml installed
   ansible.builtin.copy:
     content: "{{ matrix_bridge_threema_configuration | to_nice_yaml(indent=2, width=999999) }}"
     dest: "{{ matrix_bridge_threema_config_path }}/config.yaml"
     mode: '0640'
-    owner: "{{ matrix_bridge_threema_uid }}"
-    group: "{{ matrix_bridge_threema_gid }}"
+    owner: "{{ matrix_user_name }}"
+    group: "{{ matrix_group_name }}"
   register: matrix_bridge_threema_config_result
 
 - name: Ensure matrix-threema-bridge environment variables file installed
@@ -39,17 +39,16 @@
     src: "{{ role_path }}/templates/env.j2"
     dest: "{{ matrix_bridge_threema_config_path }}/env"
     mode: '0640'
-    owner: "{{ matrix_bridge_threema_uid }}"
-    group: "{{ matrix_bridge_threema_gid }}"
+    owner: "{{ matrix_user_name }}"
+    group: "{{ matrix_group_name }}"
   register: matrix_bridge_threema_env_result
 
-# The homeserver reads this file too, as the matrix user and group.
 - name: Ensure matrix-threema-bridge registration.yaml installed
   ansible.builtin.copy:
     content: "{{ matrix_bridge_threema_registration | to_nice_yaml(indent=2, width=999999) }}"
     dest: "{{ matrix_bridge_threema_config_path }}/registration.yaml"
     mode: '0640'
-    owner: "{{ matrix_bridge_threema_uid }}"
+    owner: "{{ matrix_user_name }}"
     group: "{{ matrix_group_name }}"
   register: matrix_bridge_threema_registration_result
 
