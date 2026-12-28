@@ -7,7 +7,7 @@
   version: v1.4.5-2.2.3-0
   name: backup_borg
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cinny.git
-  version: v5.0.3-1
+  version: v5.0.3-3
   name: cinny
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cleanup.git
   version: v2.0.0-2
@@ -39,7 +39,7 @@
   version: v13.4.1-0
   name: grafana
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-hydrogen.git
-  version: v0.5.1-17
+  version: v0.5.1-19
   name: hydrogen
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-jitsi.git
   version: v11653-4
@@ -48,10 +48,10 @@
   version: v1.14.1-1
   name: livekit_server
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-matrixto.git
-  version: v1.2.18-3
+  version: v1.2.18-4
   name: matrixto
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-ntfy.git
-  version: v2.39.0-0
+  version: v2.39.0-1
   name: ntfy
 - src: git+https://github.com/devture/com.devture.ansible.role.playbook_help.git
   version: 717de2c7fb03f8124abc2beeb34980305f723f33
@@ -63,10 +63,10 @@
   version: dd6e15246b7a9a2d921e0b3f9cd8a4a917a1bb2f
   name: playbook_state_preserver
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-postgres.git
-  version: v19.0-2
+  version: v19.0-5
   name: postgres
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-postgres-backup.git
-  version: v19-0
+  version: v19-2
   name: postgres_backup
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-prometheus.git
   version: v3.17.0-1
