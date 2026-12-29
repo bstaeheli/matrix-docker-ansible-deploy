@@ -1,3 +1,13 @@
+# 2026-12-29
+
+## The Threema bridge now runs as the `matrix` user
+
+This concerns you only if you already use the Threema bridge from this fork of the playbook. The bridge now runs as the `matrix` user and group instead of uid and gid 1000, which on many servers is also a login user.
+
+This needs version 0.7.1 or newer of the bridge. If you pinned an older one, the playbook stops before changing anything and tells you what to adjust.
+
+Otherwise you do not need to do anything. On the first run, the playbook stops the bridge, changes the owner of its files and starts it again. Your homeserver restarts once too. Nobody needs to pair again. See [Running as the matrix user](docs/configuring-playbook-bridge-threema.md#running-as-the-matrix-user) for details and for how to go back.
+
 # 2026-12-27
 
 ## (BC Break) Threema bridge variables have been renamed

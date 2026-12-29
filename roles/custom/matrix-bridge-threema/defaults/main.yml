@@ -12,7 +12,7 @@ matrix_bridge_threema_enabled: true
 matrix_bridge_threema_identifier: matrix-threema-bridge
 
 # renovate: datasource=docker depName=ghcr.io/bstaeheli/matrix-threema-bridge
-matrix_bridge_threema_version: 0.7.0
+matrix_bridge_threema_version: 0.7.1
 
 # This image is only available for the amd64 architecture.
 # There is no self-building support, because the bridge's Dockerfile downloads amd64 build tools and does not work on other architectures either.
@@ -26,12 +26,6 @@ matrix_bridge_threema_base_path: "{{ matrix_base_data_path }}/threema-bridge"
 matrix_bridge_threema_config_path: "{{ matrix_bridge_threema_base_path }}/config"
 # Holds the Threema key storage and the message database of each paired account.
 matrix_bridge_threema_profiles_path: "{{ matrix_bridge_threema_base_path }}/profiles"
-
-
-# The user and group that the container runs as and that own its files.
-# At startup, the bridge writes to a directory inside the container image that only the image's own user (1000) can write to, so the `matrix` user cannot be used here.
-matrix_bridge_threema_uid: 1000
-matrix_bridge_threema_gid: 1000
 
 # The port that the bridge listens on in the container.
 matrix_bridge_threema_port: 9000

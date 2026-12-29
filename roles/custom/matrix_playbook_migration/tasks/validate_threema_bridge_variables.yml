@@ -48,6 +48,8 @@
       database_uri: database_connection_string
     matrix_playbook_migration_threema_bridge_variables_removed:
       username_prefix: the bridge always uses `threema_`
+      uid: the bridge runs as the matrix user
+      gid: the bridge runs as the matrix group
       container_name: the container is named after `matrix_bridge_threema_identifier`
       registration_group: the file always belongs to the group in `matrix_group_name`
       systemd_path: the playbook-wide `devture_systemd_docker_base_systemd_path` is used

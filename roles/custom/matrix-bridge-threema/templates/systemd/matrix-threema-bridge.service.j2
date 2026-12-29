@@ -19,8 +19,10 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
 			--rm \
 			--name={{ matrix_bridge_threema_identifier }} \
 			--log-driver=none \
-			--user={{ matrix_bridge_threema_uid }}:{{ matrix_bridge_threema_gid }} \
+			--user={{ matrix_user_uid }}:{{ matrix_user_gid }} \
 			--cap-drop=ALL \
+			--read-only \
+			--tmpfs=/tmp:rw,noexec,nosuid,size=50m \
 			--network={{ matrix_bridge_threema_container_network }} \
 			--env-file={{ matrix_bridge_threema_config_path }}/env \
 			--mount type=bind,src={{ matrix_bridge_threema_config_path }},dst=/data/config,ro \

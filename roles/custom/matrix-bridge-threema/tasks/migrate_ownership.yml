@@ -1,0 +1,87 @@
+# SPDX-FileCopyrightText: 2026 Boris Stäheli
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+# Until December 2026, this role ran the bridge as uid and gid 1000. Now it runs as the matrix user and group.
+#
+# These tasks run after the image was pulled and before anything else of the bridge changes.
+# If one of them fails, the paths, the configuration and the systemd service are still the old ones.
+
+# Older images only work as uid 1000. This looks at a marker in the image instead of its tag,
+# because a tag like `latest` does not tell what the server really has.
+- name: Inspect the matrix-threema-bridge image
+  community.docker.docker_image_info:
+    name: "{{ matrix_bridge_threema_container_image }}"
+  register: matrix_bridge_threema_container_image_info_result
+
+- name: Fail if the matrix-threema-bridge image does not support running as the matrix user
+  ansible.builtin.fail:
+    msg: |-
+      The image `{{ matrix_bridge_threema_container_image }}` is older than 0.7.1 and cannot run as the matrix user.
+      Nothing has been changed on the bridge. It keeps running as before.
+
+      If you set `matrix_bridge_threema_version`, `matrix_bridge_threema_container_image_tag` or `matrix_bridge_threema_container_image` in your configuration, remove it or set it to 0.7.1 or newer.
+      Then run the playbook again.
+  when: >-
+    not ansible_check_mode
+    and 'BRIDGE_PREBUILT_RUNTIME=1' not in ((matrix_bridge_threema_container_image_info_result.images | first | default({})).Config | default({})).Env | default([], true)
+
+- name: Check existence of the matrix-threema-bridge profiles path
+  ansible.builtin.stat:
+    path: "{{ matrix_bridge_threema_profiles_path }}"
+  register: matrix_bridge_threema_profiles_path_stat
+
+# `/.` also covers a profiles path that is a symlink to another disk.
+- name: Check for Threema profiles that do not belong to the matrix user and group
+  ansible.builtin.command:
+    argv:
+      - find
+      - "{{ matrix_bridge_threema_profiles_path }}/."
+      - (
+      - "!"
+      - -uid
+      - "{{ matrix_user_uid }}"
+      - -o
+      - "!"
+      - -gid
+      - "{{ matrix_user_gid }}"
+      - )
+      - -print
+      - -quit
+  when: matrix_bridge_threema_profiles_path_stat.stat.exists | bool
+  register: matrix_bridge_threema_foreign_profiles_result
+  changed_when: false
+  check_mode: false
+
+- when: matrix_bridge_threema_foreign_profiles_result.stdout | default('') | length > 0
+  block:
+    - name: Check existence of matrix-threema-bridge service
+      ansible.builtin.stat:
+        path: "{{ devture_systemd_docker_base_systemd_path }}/matrix-threema-bridge.service"
+      register: matrix_bridge_threema_service_stat
+
+    # The playbook starts it again at the end of the run.
+    - name: Ensure matrix-threema-bridge is stopped
+      ansible.builtin.service:
+        name: matrix-threema-bridge
+        state: stopped
+      when: matrix_bridge_threema_service_stat.stat.exists | bool
+
+    - name: Ensure no matrix-threema-bridge container is left
+      community.docker.docker_container:
+        name: "{{ matrix_bridge_threema_identifier }}"
+        state: absent
+        stop_timeout: "{{ matrix_bridge_threema_container_stop_grace_time_seconds }}"
+
+    # This changes the owner and group only, not the modes, and does not follow symlinks (`-h`).
+    - name: Ensure Threema profiles belong to the matrix user and group
+      ansible.builtin.command:
+        argv:
+          - chown
+          - -R
+          - -h
+          - "{{ matrix_user_uid }}:{{ matrix_user_gid }}"
+          - "{{ matrix_bridge_threema_profiles_path }}/."
+      changed_when: true

@@ -3176,7 +3176,7 @@ matrix_bridge_steam_database_password: "{{ (matrix_homeserver_generic_secret_key
 matrix_bridge_threema_enabled: false
 
 # This fork follows the bridge's latest release, because nothing here updates the version that is pinned in the role.
-# This is set here and not in the role, so that the role stays identical to the one prepared for upstream.
+# This is set here and not in the role, so that the role stays close to the one prepared for upstream. The role only has `migrate_ownership.yml` in addition.
 matrix_bridge_threema_version: latest
 
 matrix_bridge_threema_systemd_required_services_list_auto: |
