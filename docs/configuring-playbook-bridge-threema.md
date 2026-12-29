@@ -109,7 +109,7 @@ To go back to an older version of this playbook, change the owner back first:
 
 ```sh
 systemctl stop matrix-threema-bridge
-chown -R -h 1000:1000 /matrix/threema-bridge/profiles
+chown -R -h 1000:1000 /matrix/threema-bridge/profiles/.
 ```
 
 Then check out the older version of the playbook and run it. Do not pair an account before the owner is changed back.
