@@ -4,7 +4,7 @@
   version: v2.0.0-1
   name: auxiliary
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-backup_borg.git
-  version: v1.4.5-2.2.3-1
+  version: v1.4.5-2.2.3-3
   name: backup_borg
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cinny.git
   version: v5.0.3-6
@@ -16,7 +16,7 @@
   version: v3.4-7
   name: container_socket_proxy
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-coturn.git
-  version: v4.19.2-5
+  version: v4.19.2-7
   name: coturn
   activation_prefix: coturn_
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-ddclient.git
@@ -33,19 +33,19 @@
   version: v3.4.0-0
   name: etherpad
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay.git
-  version: v4.100.3-r0-2-1
+  version: v4.100.3-r0-2-2
   name: exim_relay
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-grafana.git
-  version: v13.4.1-0
+  version: v13.4.1-2
   name: grafana
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-hydrogen.git
-  version: v0.5.1-19
+  version: v0.5.1-21
   name: hydrogen
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-jitsi.git
-  version: v11653-4
+  version: v11653-5
   name: jitsi
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-livekit-server.git
-  version: v1.14.1-1
+  version: v1.14.1-4
   name: livekit_server
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-matrixto.git
   version: v1.2.18-4
