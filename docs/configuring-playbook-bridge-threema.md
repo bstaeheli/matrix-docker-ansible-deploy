@@ -166,7 +166,7 @@ Then [rename the variables](#renaming-the-variables-of-an-existing-installation)
 
 To use the bridge, start a chat with `@threemabot:example.com` (where `example.com` is your base domain, not the `matrix.` domain). If your client creates an encrypted room, the bot leaves it and invites you to an unencrypted one. Continue there.
 
-Send `!threema pair` and scan the QR code that the bot sends you with the Threema app on your phone (**Settings** → **Threema 2.0 for Desktop (Beta)** → **Add device**). The bridge then creates a room for each of your Threema conversations.
+Send `!threema pair` and scan the QR code that the bot sends you with the Threema app on your phone (**Settings** → **Threema 2.0 for Desktop (Beta)** → **Add device**). Pairing itself does not create any rooms. The room for a conversation appears when a contact sends the first new message there. Older messages are not bridged.
 
 Send `!threema help` to see the available commands. See the project's [user guide](https://github.com/bstaeheli/matrix-threema-bridge/blob/main/docs/USER_GUIDE.md) for details.
 
@@ -175,6 +175,17 @@ If an account can no longer be opened (e.g. because the key storage password was
 ## Troubleshooting
 
 As with all other services, you can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu matrix-threema-bridge`.
+
+### The bridge does not run after stopping and starting Synapse
+
+The bridge's service depends on the homeserver's service. If you stop Synapse manually (`systemctl stop matrix-synapse`), the bridge stops as well, but starting Synapse does not start the bridge again. Start it too:
+
+```sh
+systemctl start matrix-synapse
+systemctl start matrix-threema-bridge
+```
+
+If you use `systemctl restart matrix-synapse` instead, the bridge restarts by itself.
 
 ### Increase logging verbosity
 

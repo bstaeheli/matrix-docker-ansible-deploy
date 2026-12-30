@@ -12,7 +12,7 @@ matrix_bridge_threema_enabled: true
 matrix_bridge_threema_identifier: matrix-threema-bridge
 
 # renovate: datasource=docker depName=ghcr.io/bstaeheli/matrix-threema-bridge
-matrix_bridge_threema_version: 0.7.3
+matrix_bridge_threema_version: 0.7.4
 
 # This image is only available for the amd64 architecture.
 # There is no self-building support, because the bridge's Dockerfile downloads amd64 build tools and does not work on other architectures either.
