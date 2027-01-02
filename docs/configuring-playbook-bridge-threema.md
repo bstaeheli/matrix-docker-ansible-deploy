@@ -24,7 +24,7 @@ The playbook configures the bridge to use its integrated Postgres server, which 
 
 ### Know the limitations
 
-- **The bridge does not support encrypted Matrix rooms**. The chat with the bridge's bot and all rooms created by the bridge need to stay unencrypted, so your homeserver stores the bridged messages in plain text. The playbook's `matrix_bridges_encryption_enabled` setting has no effect on this bridge.
+- **The bridge does not support encrypted Matrix rooms**. The chat with the bridge's bot and all rooms created by the bridge need to stay unencrypted, so your homeserver stores the bridged messages in plain text. The playbook's `matrix_bridges_encryption_enabled` setting has no effect on this bridge. With Synapse, keep `matrix_synapse_encryption_enabled_by_default_for_room_type` at its default value (`off`), so that new rooms are not encrypted automatically.
 - **Chats on a bridged account do not use Threema's Perfect Forward Secrecy**. As with Threema Desktop, your contacts see a notice about this in their chat with you.
 
 See the project's [list of features and limitations](https://github.com/bstaeheli/matrix-threema-bridge/blob/main/docs/FEATURES.md) for details.
